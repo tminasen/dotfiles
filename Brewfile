@@ -17,6 +17,8 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 # SDK
 brew "dart-lang/dart/dart"
+# Command-line interface for 1Password
+cask "1password-cli"
 cask "font-jetbrains-mono-nerd-font"
 # Replacement for Docker Desktop
 cask "orbstack"
