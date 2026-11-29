@@ -31,3 +31,9 @@ source $HOME/Documents/Program/my-tools/packages/gwt/gwt.zsh
 # syntax-highlighting は最後に読み込む
 source $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
+
+## [Completion]
+## Completion scripts setup. Remove the following line to uninstall
+[[ -f /Users/tminasen/.dart-cli-completion/zsh-config.zsh ]] && . /Users/tminasen/.dart-cli-completion/zsh-config.zsh || true
+## [/Completion]
+

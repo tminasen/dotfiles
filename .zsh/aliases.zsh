@@ -42,10 +42,12 @@ alias gll='git log --graph --pretty=format:"%C(auto)%h %C(blue)%ad %C(green)%an%
 alias gp='git pull --rebase'
 alias gps='git push'
 alias gpsf='git push --force-with-lease'
-alias gf='git fetch --all --prune'
 ## --- stash ---
 alias gsta='git stash push -u'
 alias gstp='git stash pop'
+## --- fetch ---
+alias gf='git fetch'
+alias gfp='git fetch --prune'
 
 # --- pnpm ---
 alias p='pnpm'
@@ -54,6 +56,21 @@ alias pd='pnpm dev'
 alias pt='pnpm test'
 alias px='pnpm dlx'
 
+# --- AI エージェント（1Password の参照を op run で注入して起動） ---
+# 参照定義: ~/.config/op/ai-agents.env（op:// の URI のみ。リポジトリ外）
+# op run を通さずに起動したい場合は `command claude` / `command agy`
+_ai_op_run() {
+  local env_file="$HOME/.config/op/ai-agents.env"
+  if (( $+commands[op] )) && [[ -r $env_file ]]; then
+    op run --env-file="$env_file" --no-masking -- "$@"
+  else
+    command "$@"
+  fi
+}
+claude() { _ai_op_run claude "$@"; }
+agy()    { _ai_op_run agy "$@"; }
+
 # --- その他 ---
 alias reload='source ~/.zshrc && source ~/.zprofile'   # 設定変更をすぐ反映
+alias history='history 1'    # 既定の直近16件ではなく全件表示
 
